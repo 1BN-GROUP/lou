@@ -209,10 +209,12 @@ blockquote { margin: 2rem 0 0; padding-left: 1.25rem; border-left: 3px solid var
   .process-steps span { font-size: .8125rem; padding: 2rem .6rem .6rem; }
   .process-done { box-shadow: 7px 7px 0 var(--ink); }
   .press-seq { grid-template-columns: 1fr; gap: 2rem; margin-top: 2.5rem; }
-  .hero { min-height: 0; display: block; }
-  .hero-media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; }
+  .hero { min-height: 0; display: block; background: var(--ink); }
+  .hero-media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
+  .hero-media video { object-position: 55% 50%; }
   .hero::after { display: none; }
-  .hero-copy { padding: 1.75rem 0 2.5rem; }
+  .hero-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--ink) 0%, rgba(18, 13, 12, .7) 16%, rgba(18, 13, 12, 0) 45%); pointer-events: none; }
+  .hero-copy { margin-top: -4.25rem; padding: 0 0 2rem; }
   .hero-copy .btn { display: none; }
   .story-photo { box-shadow: -8px 8px 0 var(--gold); max-height: 26rem; }
   .story { gap: 2.5rem; }

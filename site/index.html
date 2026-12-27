@@ -77,12 +77,12 @@
         <h2>Out of our bay, onto the boulevard.</h2>
       </div>
       <div class="gallery">
-        <figure class="shot g-wide"><img src="images/gallery/black-coupe-shop.jpg" alt="Gloss black custom coupe with a louvered hood, chrome grille and wide whitewall tires, parked in the shop" loading="lazy" style="object-position: 50% 58%"><figcaption>Finished and louvered</figcaption></figure>
-        <figure class="shot"><img src="images/gallery/louvered-hood-raw.jpg" alt="Bare steel hood standing in the shop with rows of freshly punched louvers on both sides" loading="lazy" style="object-position: 50% 62%"><figcaption>Punched, bare steel</figcaption></figure>
-        <figure class="shot"><img src="images/gallery/burgundy-hood-grille.jpg" alt="Deep burgundy louvered hood above a chrome grille and bumper" loading="lazy" style="object-position: 50% 40%"><figcaption>Louvers under fresh paint</figcaption></figure>
-        <figure class="shot"><img src="images/gallery/bodywork-primer.jpg" alt="Custom coupe body in primer and filler with the windows masked off" loading="lazy" style="object-position: 50% 35%"><figcaption>Bodywork in progress</figcaption></figure>
-        <figure class="shot"><img src="images/gallery/white-sedan-field.jpg" alt="White hot rod sedan with red wheels and whitewall tires parked on grass" loading="lazy" style="object-position: 50% 55%"></figure>
-        <figure class="shot g-wide"><img src="images/gallery/black-hood-louvers-close.jpg" alt="Close view of rows of louvers across a gloss black hood" loading="lazy" style="object-position: 55% 35%"><figcaption>Row after row</figcaption></figure>
+        <figure class="shot g-wide"><a href="images/gallery/black-coupe-shop.jpg"><img src="images/gallery/black-coupe-shop.jpg" alt="Gloss black custom coupe with a louvered hood, chrome grille and wide whitewall tires, parked in the shop" loading="lazy" style="object-position: 50% 58%"></a><figcaption>Finished and louvered</figcaption></figure>
+        <figure class="shot"><a href="images/gallery/louvered-hood-raw.jpg"><img src="images/gallery/louvered-hood-raw.jpg" alt="Bare steel hood standing in the shop with rows of freshly punched louvers on both sides" loading="lazy" style="object-position: 50% 62%"></a><figcaption>Punched, bare steel</figcaption></figure>
+        <figure class="shot"><a href="images/gallery/burgundy-hood-grille.jpg"><img src="images/gallery/burgundy-hood-grille.jpg" alt="Deep burgundy louvered hood above a chrome grille and bumper" loading="lazy" style="object-position: 50% 40%"></a><figcaption>Louvers under fresh paint</figcaption></figure>
+        <figure class="shot"><a href="images/gallery/bodywork-primer.jpg"><img src="images/gallery/bodywork-primer.jpg" alt="Custom coupe body in primer and filler with the windows masked off" loading="lazy" style="object-position: 50% 35%"></a><figcaption>Bodywork in progress</figcaption></figure>
+        <figure class="shot"><a href="images/gallery/white-sedan-field.jpg"><img src="images/gallery/white-sedan-field.jpg" alt="White hot rod sedan with red wheels and whitewall tires parked on grass" loading="lazy" style="object-position: 50% 55%"></a></figure>
+        <figure class="shot g-wide"><a href="images/gallery/black-hood-louvers-close.jpg"><img src="images/gallery/black-hood-louvers-close.jpg" alt="Close view of rows of louvers across a gloss black hood" loading="lazy" style="object-position: 55% 35%"></a><figcaption>Row after row</figcaption></figure>
       </div>
     </section>
 
@@ -118,9 +118,33 @@
     <p class="small">&copy; <span id="yr">2026</span> <span class="todo">[Shop Name]</span>. All rights reserved.</p>
   </footer>
 
+  <dialog class="lightbox" aria-label="Photo viewer">
+    <button class="lb-close" type="button" aria-label="Close">&times;</button>
+    <button class="lb-prev" type="button" aria-label="Previous photo">&#8249;</button>
+    <figure><img alt=""><figcaption></figcaption></figure>
+    <button class="lb-next" type="button" aria-label="Next photo">&#8250;</button>
+  </dialog>
+
   <a class="mobile-call" href="tel:+10000000000">Call the shop</a>
   <script>
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { var v = document.querySelector('.hero video'); v.removeAttribute('autoplay'); v.pause(); v.controls = true; }
+    (function () {
+      var links = [].slice.call(document.querySelectorAll('.gallery .shot a'));
+      var box = document.querySelector('.lightbox');
+      if (!box.showModal) return;
+      var img = box.querySelector('img'), cap = box.querySelector('figcaption'), at = 0;
+      function show(i) {
+        at = (i + links.length) % links.length;
+        var src = links[at].querySelector('img'), c = links[at].parentNode.querySelector('figcaption');
+        img.src = links[at].href; img.alt = src.alt; cap.textContent = c ? c.textContent : '';
+      }
+      links.forEach(function (a, i) { a.addEventListener('click', function (e) { e.preventDefault(); show(i); box.showModal(); }); });
+      box.querySelector('.lb-prev').onclick = function () { show(at - 1); };
+      box.querySelector('.lb-next').onclick = function () { show(at + 1); };
+      box.querySelector('.lb-close').onclick = function () { box.close(); };
+      box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+      box.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
+    })();
     document.getElementById('yr').textContent = new Date().getFullYear();
   </script>
 </body>

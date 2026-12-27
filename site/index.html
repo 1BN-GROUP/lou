@@ -69,12 +69,6 @@
         <h2>All we do is <span class="script">louvers.</span></h2>
         <p class="svc-lede">No oil changes. No brake jobs. Just clean, even rows punched into your steel, one louver at a time.</p>
       </div>
-      <figure class="press">
-        <video muted loop playsinline preload="none" poster="images/louver-press-poster.jpg" width="1280" height="720" aria-label="A louver press punching a row of louvers into a bare steel panel">
-          <source src="images/louver-press.mp4" type="video/mp4">
-        </video>
-        <button class="press-sound" type="button" aria-pressed="false">Sound on</button>
-      </figure>
       <div class="svc-cols">
         <div>
           <h3><span class="script">What</span> we punch</h3>
@@ -95,6 +89,20 @@
           </ol>
         </div>
       </div>
+      <ol class="press-seq">
+        <li>
+          <video muted playsinline preload="none" poster="images/press-1.jpg" width="960" height="540" aria-label="Gloved hands holding a bare steel sheet under a louver press"><source src="images/press-1.mp4" type="video/mp4"></video>
+          <span>Line it up</span>
+        </li>
+        <li>
+          <video muted playsinline preload="none" poster="images/press-2.jpg" width="960" height="540" aria-label="A louver press adding another louver to a row in a steel sheet"><source src="images/press-2.mp4" type="video/mp4"></video>
+          <span>Punch</span>
+        </li>
+        <li>
+          <video muted playsinline preload="none" poster="images/press-3.jpg" width="960" height="540" aria-label="Close view of a press ram coming down on a row of slotted louvers"><source src="images/press-3.mp4" type="video/mp4"></video>
+          <span>Move one over</span>
+        </li>
+      </ol>
       <div class="pinstripe pin-small" aria-hidden="true"><span class="pin-line"></span><span class="pin-dot"></span><span class="pin-line"></span></div>
     </section>
 
@@ -179,13 +187,21 @@
       box.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
     })();
     (function () {
-      var v = document.querySelector('.press video'), b = document.querySelector('.press-sound');
-      var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (still) { v.controls = true; b.hidden = true; }
-      else if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (e) { e[0].isIntersecting ? v.play().catch(function () {}) : v.pause(); }, { threshold: 0.35 }).observe(v);
-      } else { v.autoplay = true; v.play().catch(function () {}); }
-      b.onclick = function () { v.muted = !v.muted; b.setAttribute('aria-pressed', String(!v.muted)); b.textContent = v.muted ? 'Sound on' : 'Sound off'; };
+      var seq = document.querySelector('.press-seq'), items = [].slice.call(seq.children);
+      var vids = items.map(function (li) { return li.querySelector('video'); }), at = 0, seen = false;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { vids.forEach(function (v) { v.controls = true; }); return; }
+      function play(i) {
+        at = i % vids.length;
+        items.forEach(function (li, n) { li.classList.toggle('on', n === at); });
+        vids[at].currentTime = 0;
+        vids[at].play().catch(function () {});
+      }
+      vids.forEach(function (v, i) { v.addEventListener('ended', function () { if (seen) play(i + 1); }); });
+      if (!('IntersectionObserver' in window)) { seen = true; play(0); return; }
+      new IntersectionObserver(function (e) {
+        seen = e[0].isIntersecting;
+        if (seen) play(at); else vids[at].pause();
+      }, { threshold: 0.3 }).observe(seq);
     })();
     document.getElementById('yr').textContent = new Date().getFullYear();
   </script>

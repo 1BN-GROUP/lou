@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>[Shop Name] | Auto Repair &amp; Lowriders | [City], Texas</title>
-  <meta name="description" content="[Shop Name] in [City], Texas. Honest auto repair and custom lowrider work.">
+  <title>[Shop Name] | Custom Fabrication &amp; Louvers | [City], Texas</title>
+  <meta name="description" content="[Shop Name] in [City], Texas. Custom fabrication, punched louvers and lowrider work.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600&family=Yellowtail&display=swap" rel="stylesheet">
@@ -29,20 +29,15 @@
 
   <main id="main">
     <section class="hero" id="top">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="todo">[City]</span>, Texas &middot; Since <span class="todo">[Year]</span></p>
-        <h1>Built low.<br>Fixed <em>right.</em></h1>
-        <p class="lede">Everyday repair for the car that gets you to work, and custom lowrider work for the one that turns heads on Sunday.</p>
-        <div class="hero-actions">
-          <a class="btn btn-solid" href="tel:+10000000000">Call the shop</a>
-          <a class="btn btn-line" href="#visit">Hours &amp; directions</a>
-        </div>
+      <div class="hero-media">
+        <video autoplay muted loop playsinline preload="metadata" poster="images/hero-poster.jpg" width="1600" height="900" aria-label="Camera circles a custom burgundy lead sled and comes to rest on its louvered hood">
+          <source src="images/hero-spin.mp4" type="video/mp4">
+        </video>
       </div>
-      <figure class="hero-photo ph" data-label="Hero photo: his best car, low three-quarter angle"></figure>
-      <svg class="stripe" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 30 H470 C520 30 540 8 600 8 C660 8 680 30 730 30 H1200" />
-        <path d="M0 40 H500 C545 40 560 52 600 52 C640 52 655 40 700 40 H1200" />
-      </svg>
+      <div class="hero-copy">
+        <h1>Custom <em>Fabrication</em></h1>
+        <a class="btn btn-solid" href="tel:+10000000000">Call the shop</a>
+      </div>
     </section>
 
     <section class="services" id="services">
@@ -64,6 +59,7 @@
         <div>
           <h3><span class="script">Sunday</span> Lowriders &amp; Custom</h3>
           <ol class="svc-list">
+            <li><span>Louvers</span><small>Hoods, decklids, panels punched in-house</small></li>
             <li><span>Hydraulics &amp; air ride</span><small>Install, repair, tuning</small></li>
             <li><span>Frame &amp; suspension</span><small>Reinforcement, drops, extended arms</small></li>
             <li><span>Wire wheels &amp; tires</span><small>Mounting, truing, whitewalls</small></li>
@@ -123,6 +119,9 @@
   </footer>
 
   <a class="mobile-call" href="tel:+10000000000">Call the shop</a>
-  <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+  <script>
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { var v = document.querySelector('.hero video'); v.removeAttribute('autoplay'); v.pause(); v.controls = true; }
+    document.getElementById('yr').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>

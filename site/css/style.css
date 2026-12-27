@@ -75,7 +75,7 @@ section { scroll-margin-top: 5rem; }
 .section-head { margin-bottom: 2.5rem; }
 h2 { font-size: clamp(2.25rem, 5vw, 3.5rem); max-width: 18ch; }
 
-.services { background: var(--cream); color: var(--ink); padding: 5rem max(1.25rem, (100% - 1180px) / 2) 4rem; }
+.services { background: var(--cream); color: var(--ink); padding: 3.5rem max(1.25rem, (100% - 1180px) / 2) 3.5rem; }
 .services .eyebrow { color: var(--candy-deep); }
 .services .script { color: var(--candy); }
 .svc-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; }
@@ -85,6 +85,19 @@ h2 { font-size: clamp(2.25rem, 5vw, 3.5rem); max-width: 18ch; }
 .svc-list li::before { content: counter(svc, decimal-leading-zero); grid-row: span 2; font-family: var(--display); font-size: 1.125rem; color: var(--candy); padding-top: .1rem; }
 .svc-list span { font-weight: 600; font-size: 1.125rem; }
 .svc-list small { font-size: .9375rem; color: #5a4a44; }
+.svc-head { text-align: center; }
+.svc-head h2 { max-width: none; }
+.svc-head h2 .script { font-size: 1.25em; margin-left: .1em; }
+.svc-lede { font-size: 1.25rem; max-width: 46ch; margin: 1.25rem auto 0; }
+/* Hand-pulled pinstriping: red long lines, gold fills, mirrored on a centre line */
+.pinstripe { display: flex; align-items: center; gap: 1rem; margin-bottom: 2.5rem; }
+.pinstripe svg { flex: none; max-width: 60vw; height: auto; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pin-red { stroke: var(--candy); }
+.pin-gold { stroke: #b07f1f; }
+.pin-gold circle { fill: #b07f1f; stroke: none; }
+.pin-line { flex: 1; height: 5px; border-top: 1.5px solid var(--candy); border-bottom: 1.5px solid #b07f1f; }
+.pin-small { margin: 3.5rem 0 0; }
+.pin-dot { width: 9px; height: 9px; background: var(--candy); transform: rotate(45deg); flex: none; }
 .draft-note { display: inline-block; margin: 2rem 0 0; font-size: .875rem; color: var(--candy-deep); outline-color: var(--candy-deep); padding: .25rem .5rem; }
 
 .rides { width: var(--wrap); margin: 0 auto; padding: 6rem 0 5rem; }

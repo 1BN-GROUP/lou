@@ -49,7 +49,7 @@ a { color: inherit; }
 /* Header */
 .top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 2rem; padding: .75rem max(1.25rem, (100% - 1180px) / 2); background: rgba(18, 13, 12, .94); border-bottom: 1px solid var(--ink-3); }
 .brand { display: flex; align-items: baseline; gap: .6rem; text-decoration: none; margin-right: auto; }
-.brand-script { font-family: var(--script); font-size: 2rem; line-height: 1; color: var(--candy); }
+.brand-script { font-family: var(--script); font-size: 2.1rem; white-space: nowrap; line-height: 1; color: var(--candy); }
 .brand-block { font: 600 .75rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; }
 .top nav { display: flex; gap: 1.75rem; }
 .top nav a { font-weight: 500; font-size: .9375rem; text-decoration: none; letter-spacing: .04em; }
@@ -135,6 +135,11 @@ h2 { font-size: clamp(2.25rem, 5vw, 3.5rem); max-width: 18ch; }
 .story-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 80% 50%; display: block; }
 .story-copy p { max-width: 60ch; }
 .story-copy h2 { margin-bottom: 1.5rem; }
+.honors { list-style: none; margin: 2.25rem 0 0; padding: 1.25rem 0 0; border-top: 1.5px solid var(--gold); display: flex; flex-wrap: wrap; gap: 1.25rem 2.5rem; }
+.honors li { display: grid; gap: .2rem; }
+.honors strong { font: 400 1.5rem/1 var(--display); text-transform: uppercase; letter-spacing: .02em; color: var(--gold); }
+.honors span { font-size: .875rem; letter-spacing: .06em; text-transform: uppercase; color: var(--cream-dim); }
+.honors li:first-child strong { color: var(--cream); font-size: 2rem; }
 blockquote { margin: 2rem 0 0; padding-left: 1.25rem; border-left: 3px solid var(--candy); font-family: var(--script); font-size: 1.75rem; line-height: 1.3; }
 
 .visit { background: var(--candy-deep); padding: 5rem max(1.25rem, (100% - 1180px) / 2); }

@@ -118,7 +118,8 @@ h2 { font-size: clamp(2.25rem, 5vw, 3.5rem); max-width: 18ch; }
 .lb-close { position: absolute; top: .5rem; right: .75rem; z-index: 1; }
 
 .story { width: var(--wrap); margin: 0 auto; display: grid; grid-template-columns: .85fr 1fr; gap: 4rem; align-items: center; padding: 3rem 0 6rem; }
-.story-photo { aspect-ratio: 4 / 5; box-shadow: -14px 14px 0 var(--gold); }
+.story-photo { margin: 0; aspect-ratio: 1 / 1; box-shadow: -14px 14px 0 var(--gold); overflow: hidden; }
+.story-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 80% 50%; display: block; }
 .story-copy p { max-width: 60ch; }
 .story-copy h2 { margin-bottom: 1.5rem; }
 blockquote { margin: 2rem 0 0; padding-left: 1.25rem; border-left: 3px solid var(--candy); font-family: var(--script); font-size: 1.75rem; line-height: 1.3; }

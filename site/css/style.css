@@ -124,6 +124,21 @@ h2 { font-size: clamp(2.25rem, 5vw, 3.5rem); max-width: 18ch; }
 .process-done { position: relative; margin: 0; overflow: hidden; border: 1.5px solid var(--gold); box-shadow: 12px 12px 0 var(--ink); background: var(--ink); }
 .process-done figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 4rem 1.5rem 1.4rem; font-family: var(--display); font-size: clamp(1.5rem, 2.6vw, 2.25rem); text-transform: uppercase; line-height: 1.05; background: linear-gradient(transparent, rgba(18, 13, 12, .92)); }
 .process-done em { display: block; font-family: var(--script); font-style: normal; text-transform: none; color: var(--gold); font-size: 1.1em; margin-bottom: .2rem; }
+.process-steps li, .process-done { transition: transform .22s cubic-bezier(.2, 1.4, .4, 1), box-shadow .22s ease, opacity .25s ease, border-color .22s ease; }
+.process-steps img, .process-done img { transition: transform .6s cubic-bezier(.2, .7, .2, 1), filter .3s ease; }
+.process-steps li::after, .process-done::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .28) 50%, transparent 60%); transform: translateX(-120%); pointer-events: none; }
+.process-steps span::before { transition: transform .22s cubic-bezier(.2, 1.6, .4, 1), margin .22s ease; transform-origin: left bottom; }
+@media (hover: hover) {
+  .process-steps:hover li:not(:hover) { opacity: .5; }
+  .process-steps:hover li:not(:hover) img { filter: grayscale(.6); }
+  .process-steps li:hover { transform: translate(-6px, -6px); box-shadow: 10px 10px 0 var(--gold); border-color: var(--gold); z-index: 2; }
+  .process-steps li:hover img { transform: scale(1.1); }
+  .process-steps li:hover span::before { transform: scale(1.4); margin-right: .7rem; }
+  .process-steps li:hover::after, .process-done:hover::after { transform: translateX(120%); transition: transform .7s ease; }
+  .process-done:hover { transform: translate(-8px, -8px); box-shadow: 20px 20px 0 var(--ink), 20px 20px 0 2px var(--gold); }
+  .process-done:hover img { transform: scale(1.06); }
+}
+@media (prefers-reduced-motion: reduce) { .process-steps li, .process-done, .process-steps img, .process-done img, .process-steps span::before { transition: none; } .process-steps li::after, .process-done::after { display: none; } }
 .rides { width: var(--wrap); margin: 0 auto; padding: 6rem 0 5rem; }
 .gallery { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 19rem; gap: .75rem; }
 .gallery .g-wide { grid-column: span 2; }

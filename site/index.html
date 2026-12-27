@@ -99,8 +99,8 @@
           <span>Punch</span>
         </li>
         <li>
-          <video muted playsinline preload="none" poster="images/press-3.jpg" width="960" height="540" aria-label="Close view of a press ram coming down on a row of slotted louvers"><source src="images/press-3.mp4" type="video/mp4"></video>
-          <span>Move one over</span>
+          <div class="press-still"><img src="images/gallery/louvered-hood-raw.jpg" alt="Lou's finished work: a bare steel hood with stepped rows of punched louvers" loading="lazy"></div>
+          <span>Row after row</span>
         </li>
       </ol>
       <div class="pinstripe pin-small" aria-hidden="true"><span class="pin-line"></span><span class="pin-dot"></span><span class="pin-line"></span></div>
@@ -188,19 +188,21 @@
     })();
     (function () {
       var seq = document.querySelector('.press-seq'), items = [].slice.call(seq.children);
-      var vids = items.map(function (li) { return li.querySelector('video'); }), at = 0, seen = false;
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { vids.forEach(function (v) { v.controls = true; }); return; }
+      var at = 0, seen = false, timer;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { items.forEach(function (li) { var v = li.querySelector('video'); if (v) v.controls = true; }); return; }
       function play(i) {
-        at = i % vids.length;
+        at = i % items.length;
+        clearTimeout(timer);
         items.forEach(function (li, n) { li.classList.toggle('on', n === at); });
-        vids[at].currentTime = 0;
-        vids[at].play().catch(function () {});
+        var v = items[at].querySelector('video');
+        if (v) { v.currentTime = 0; v.play().catch(function () {}); }
+        else timer = setTimeout(function () { if (seen) play(at + 1); }, 6000);
       }
-      vids.forEach(function (v, i) { v.addEventListener('ended', function () { if (seen) play(i + 1); }); });
+      items.forEach(function (li, i) { var v = li.querySelector('video'); if (v) v.addEventListener('ended', function () { if (seen) play(i + 1); }); });
       if (!('IntersectionObserver' in window)) { seen = true; play(0); return; }
       new IntersectionObserver(function (e) {
         seen = e[0].isIntersecting;
-        if (seen) play(at); else vids[at].pause();
+        if (seen) play(at); else { clearTimeout(timer); var v = items[at].querySelector('video'); if (v) v.pause(); }
       }, { threshold: 0.3 }).observe(seq);
     })();
     document.getElementById('yr').textContent = new Date().getFullYear();

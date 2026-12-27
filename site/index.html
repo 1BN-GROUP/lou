@@ -69,6 +69,12 @@
         <h2>All we do is <span class="script">louvers.</span></h2>
         <p class="svc-lede">No oil changes. No brake jobs. Just clean, even rows punched into your steel, one louver at a time.</p>
       </div>
+      <figure class="press">
+        <video muted loop playsinline preload="none" poster="images/louver-press-poster.jpg" width="1280" height="720" aria-label="A louver press punching a row of louvers into a bare steel panel">
+          <source src="images/louver-press.mp4" type="video/mp4">
+        </video>
+        <button class="press-sound" type="button" aria-pressed="false">Sound on</button>
+      </figure>
       <div class="svc-cols">
         <div>
           <h3><span class="script">What</span> we punch</h3>
@@ -171,6 +177,15 @@
       box.querySelector('.lb-close').onclick = function () { box.close(); };
       box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
       box.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
+    })();
+    (function () {
+      var v = document.querySelector('.press video'), b = document.querySelector('.press-sound');
+      var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (still) { v.controls = true; b.hidden = true; }
+      else if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (e) { e[0].isIntersecting ? v.play().catch(function () {}) : v.pause(); }, { threshold: 0.35 }).observe(v);
+      } else { v.autoplay = true; v.play().catch(function () {}); }
+      b.onclick = function () { v.muted = !v.muted; b.setAttribute('aria-pressed', String(!v.muted)); b.textContent = v.muted ? 'Sound on' : 'Sound off'; };
     })();
     document.getElementById('yr').textContent = new Date().getFullYear();
   </script>
